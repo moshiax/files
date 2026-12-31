@@ -65,6 +65,7 @@ const filesToFetch = [
 	{ name: "Cheat Engine", download_url: "exe/Cheat Engine.zip", icon_url: "exe-icons/Cheat Engine.png" },
 	{ name: "adb", download_url: "exe/adb.zip", icon_url: "exe-icons/adb.png"},
 	{ name: "GHelper", download_url: "https://github.com/seerge/g-helper/releases/download/v0.225/GHelper.exe", icon_url: "https://raw.githubusercontent.com/seerge/g-helper/aa0037c5326d002ecee316873dcf17de61fac228/app/favicon.ico" },
+	{ name: "Warp", download_url: "https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", icon_url: "exe-icons/warp.png"}
 ];
 
 const extensions = [
@@ -164,6 +165,12 @@ const specialHandlers = {
 	"Steam Achievement Manager": (fileItem) => {
 		const button = createButton("Online", () => {
 			window.open("https://github.com/gibbed/SteamAchievementManager/releases/", "_blank");
+		});
+		fileItem.appendChild(button);
+	},
+	"Warp": (fileItem) => {
+		const button = createButton("WebArchive", () => {
+			window.open("https://web.archive.org/web/20250319114257/https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", "_blank");
 		});
 		fileItem.appendChild(button);
 	},
