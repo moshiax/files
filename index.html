@@ -39,7 +39,7 @@ const filesToFetch = [
 	{ name: "CreamInstaller", download_url: "https://roaring-starship-2d8530.netlify.app/CreamInstaller.exe", icon_url: "exe-icons/CreamInstaller.png", hash: "690ef7fce4657fd67b68115c86e5bb7dfac87614f20e743acff5332f85d19d73", actions: [{ label: "Runtime", onClick: () => { window.location.href = "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.7/windowsdesktop-runtime-8.0.7-win-x64.exe"; } }] },
 	{ name: "Driver Booster", download_url: "exe/Driver Booster.zip", icon_url: "exe-icons/Driver Booster.png" },
 	{ name: "EqualizerAPO", download_url: "exe/EqualizerAPO.exe", icon_url: "exe-icons/EqualizerAPO.png" },
-	{ name: "Flameshot", download_url: "exe/Flameshot.msi", icon_url: "exe-icons/Flameshot.png" },
+	{ name: "Flameshot", download_url: "https://github.com/flameshot-org/flameshot/releases", target: "_blank", icon_url: "exe-icons/Flameshot.png" },
 	{ name: "HTTrack", download_url: "exe/HTTrack.exe", icon_url: "exe-icons/HTTrack.png" },
 	{ name: "iconspacing", download_url: "exe/iconspacing.exe", icon_url: "exe-icons/iconspacing.png" },
 	{ name: "KLite", download_url: "exe/KLite.exe", icon_url: "exe-icons/KLite.png" },
@@ -273,10 +273,12 @@ function renderLocalFiles() {
 			});
 
 			item.onclick = () => {
-				if (f.download_url.includes("#newTab")) {
-					window.open(f.download_url.replace("#newTab", ""), "_blank");
+				const openInNewTab = f.target === "_blank" || f.download_url.includes("#newTab");
+				const downloadUrl = f.download_url.replace("#newTab", "");
+				if (openInNewTab) {
+					window.open(downloadUrl, "_blank");
 				} else {
-					window.location.href = f.download_url;
+					window.location.href = downloadUrl;
 				}
 			};
 
