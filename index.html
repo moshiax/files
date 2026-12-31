@@ -36,7 +36,7 @@ const filesToFetch = [
 	{ name: "Autorun Organizer", download_url: "exe/Autorun Organizer.exe", icon_url: "exe-icons/Autorun Organizer.png" },
 	{ name: "balenaEtcher", download_url: "https://github.com/balena-io/etcher/releases/download/v1.19.21/balenaEtcher-1.19.21.Setup.exe", icon_url: "exe-icons/balenaEtcher-1.19.21.Setup.png" },
 	{ name: "Beznogy Disk Info", download_url: "exe/Beznogy Disk Info.zip", icon_url: "exe-icons/Beznogy Disk Info.png" },
-	{ name: "CreamInstaller", download_url: "https://roaring-starship-2d8530.netlify.app/CreamInstaller.exe", icon_url: "exe-icons/CreamInstaller.png" },
+	{ name: "CreamInstaller", download_url: "https://roaring-starship-2d8530.netlify.app/CreamInstaller.exe", icon_url: "exe-icons/CreamInstaller.png", hash: "690ef7fce4657fd67b68115c86e5bb7dfac87614f20e743acff5332f85d19d73", actions: [{ label: "Runtime", onClick: () => { window.location.href = "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.7/windowsdesktop-runtime-8.0.7-win-x64.exe"; } }] },
 	{ name: "Driver Booster", download_url: "exe/Driver Booster.zip", icon_url: "exe-icons/Driver Booster.png" },
 	{ name: "EqualizerAPO", download_url: "exe/EqualizerAPO.exe", icon_url: "exe-icons/EqualizerAPO.png" },
 	{ name: "Flameshot", download_url: "exe/Flameshot.msi", icon_url: "exe-icons/Flameshot.png" },
@@ -45,27 +45,32 @@ const filesToFetch = [
 	{ name: "KLite", download_url: "exe/KLite.exe", icon_url: "exe-icons/KLite.png" },
 	{ name: "SvgSee", download_url: "https://github.com/tibold/svg-explorer-extension/releases/latest/download/svg_see_x64.exe", icon_url: "https://raw.githubusercontent.com/tibold/svg-explorer-extension/7788ad287a3b92949ce71abfadb3330acb5f0a7f/test/art/green-grass-landscape.svg" },
 	{ name: "MapKeyboard", download_url: "exe/MapKeyboard.exe", icon_url: "exe-icons/MapKeyboard.png" },
-	{ name: "MAS", download_url: "exe/MAS.zip", icon_url: "exe-icons/MAS.png" },
+	{ name: "MAS", download_url: "exe/MAS.zip", icon_url: "exe-icons/MAS.png", actions: [{ label: "CMD (online)", onClick: () => {
+		const command = 'curl -O https://raw.githubusercontent.com/moshiax/files/main/exe/MAS.zip && tar -xf MAS.zip && MAS.cmd && del MAS.cmd && del MAS.zip';
+		navigator.clipboard.writeText(command).then(() => showNotification("Command copied to clipboard!")).catch((err) => console.error("Clipboard error:", err));
+	} }] },
 	{ name: "masscan", download_url: "exe/masscan.zip", icon_url: "exe-icons/masscan.png" },
 	{ name: "qBittorrent", download_url: "exe/qBittorrent.exe", icon_url: "exe-icons/qBittorrent.png" },
 	{ name: "Resource Hacker", download_url: "exe/Resource Hacker.exe", icon_url: "exe-icons/Resource Hacker.png" },
-	{ name: "Steam Achievement Manager", download_url: "exe/Steam Achievement Manager.zip", icon_url: "exe-icons/Steam Achievement Manager.png" },
+	{ name: "Steam Achievement Manager", download_url: "exe/Steam Achievement Manager.zip", icon_url: "exe-icons/Steam Achievement Manager.png", actions: [{ label: "Online", onClick: () => window.open("https://github.com/gibbed/SteamAchievementManager/releases/", "_blank") }] },
 	{ name: "System Informer", download_url: "exe/System Informer.exe", icon_url: "exe-icons/System Informer.png" },
 	{ name: "AyuGram", download_url: "https://github.com/moshiax/AyuGramDesktop/releases/latest/download/AyuGram.zip", icon_url: "exe-icons/Telehack.png" },
 	{ name: "TranslucentTB", download_url: "exe/TranslucentTB.zip", icon_url: "exe-icons/TranslucentTB.png" },
 	{ name: "TreeSize", download_url: "exe/TreeSize.exe", icon_url: "exe-icons/TreeSize.png" },
 	{ name: "Win 10 Tweaker", download_url: "exe/Win 10 Tweaker.exe", icon_url: "exe-icons/Win 10 Tweaker.png" },
 	{ name: "Windows Terminal", download_url: "exe/Windows Terminal.zip", icon_url: "exe-icons/Windows Terminal.png" },
-	{ name: "WinRAR", download_url: "exe/winrar-x64-720.exe", icon_url: "exe-icons/WinRAR.png" },
-	{ name: "Photoshop 2024", download_url: "exe/Photoshop 2024.torrent", icon_url: "exe-icons/Photoshop 2024.png" },
-	{ name: "Wondershare Filmora", download_url: "exe/Wondershare Filmora.torrent", icon_url: "exe-icons/Wondershare Filmora.png" },
+	{ name: "WinRAR", download_url: "exe/winrar-x64-720.exe", icon_url: "exe-icons/WinRAR.png", actions: [{ label: "keygen", onClick: () => window.open("https://moshiax.github.io/WinRAR-Keygen/", "_blank") }] },
+	{ name: "Photoshop 2024", download_url: "exe/Photoshop 2024.torrent", icon_url: "exe-icons/Photoshop 2024.png", actions: [{ label: "hosts", onClick: () => showHostsModal() }] },
+	{ name: "Wondershare Filmora", download_url: "exe/Wondershare Filmora.torrent", icon_url: "exe-icons/Wondershare Filmora.png", actions: [{ label: "hosts", onClick: () => showHostsModal() }] },
 	{ name: "WinHex", download_url: "exe/WinHex.zip", icon_url: "exe-icons/WinHex.png" },
 	{ name: "Forensics", download_url: "exe/Forensics.zip", icon_url: "exe-icons/Forensics.png" },
-	{ name: "PrivaZer", download_url: "exe/PrivaZer.exe", icon_url: "exe-icons/PrivaZer.png" },
+	{ name: "PrivaZer", download_url: "exe/PrivaZer.exe", icon_url: "exe-icons/PrivaZer.png", actions: [{ label: "Config", onClick: () => { window.location.href = "etc/PrivaZer.ini"; } }] },
 	{ name: "Cheat Engine", download_url: "exe/Cheat Engine.zip", icon_url: "exe-icons/Cheat Engine.png" },
 	{ name: "adb", download_url: "exe/adb.zip", icon_url: "exe-icons/adb.png"},
 	{ name: "GHelper", download_url: "https://github.com/seerge/g-helper/releases/download/v0.225/GHelper.exe", icon_url: "https://raw.githubusercontent.com/seerge/g-helper/aa0037c5326d002ecee316873dcf17de61fac228/app/favicon.ico" },
-	{ name: "Warp", download_url: "https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", icon_url: "exe-icons/warp.png"}
+	{ name: "Warp", download_url: "https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", icon_url: "exe-icons/warp.png", actions: [
+		{ label: "WebArchive", onClick: () => window.open("https://web.archive.org/web/20250319114257/https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", "_blank") }
+	], hash: "7e0f2f366c6c21b62b8d831bfece5de33b0e67aad7a0943d95c233b047ea560d" }
 ];
 
 const extensions = [
@@ -80,7 +85,6 @@ const extensions = [
 ];
 
 const siteLinks = [
-	{ name: "Neiki", url: "https://tip.neiki.dev", icon: "sites-icons/Neiki.png" },
 	{ name: "Triage", url: "https://tria.ge", icon: "sites-icons/triage.png" },
 	{ name: "Smail", url: "https://smailpro.com/temporary-email", icon: "sites-icons/smail.png" },
 	{ name: "BeznogyCrypt", url: "https://beznogycrypt.netlify.app", icon: "sites-icons/beznogycrypt.png" },
@@ -125,56 +129,6 @@ function setIconColorAndHover(fileItem, iconElement, colors) {
 </script>
 <script>
 const fileListElement = document.getElementById("file-list");
-
-const specialHandlers = {
-	CreamInstaller: (fileItem) => {
-		const button = createButton("Runtime", () => {
-			window.location.href = "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.7/windowsdesktop-runtime-8.0.7-win-x64.exe";
-		});
-		fileItem.appendChild(button);
-	},
-	MAS: (fileItem) => {
-		const button = createButton("CMD (online)", () => {
-			const command = 'curl -O https://raw.githubusercontent.com/moshiax/files/main/exe/MAS.zip && tar -xf MAS.zip && MAS.cmd && del MAS.cmd && del MAS.zip';
-			navigator.clipboard.writeText(command)
-				.then(() => showNotification("Command copied to clipboard!"))
-				.catch((err) => console.error("Clipboard error:", err));
-		});
-		fileItem.appendChild(button);
-	},
-	"Photoshop 2024": (fileItem) => {
-		const button = createButton("hosts", showHostsModal);
-		fileItem.appendChild(button);
-	},
-	"Wondershare Filmora": (fileItem) => {
-		const button = createButton("hosts", showHostsModal);
-		fileItem.appendChild(button);
-	},
-	"WinRAR": (fileItem) => {
-		const button = createButton("keygen", () => {
-			window.open("https://moshiax.github.io/WinRAR-Keygen/", "_blank");
-		});
-		fileItem.appendChild(button);
-	},
-	PrivaZer: (fileItem) => {
-		const button = createButton("Config", () => {
-			window.location.href = "etc/PrivaZer.ini";
-		});
-		fileItem.appendChild(button);
-	},
-	"Steam Achievement Manager": (fileItem) => {
-		const button = createButton("Online", () => {
-			window.open("https://github.com/gibbed/SteamAchievementManager/releases/", "_blank");
-		});
-		fileItem.appendChild(button);
-	},
-	"Warp": (fileItem) => {
-		const button = createButton("WebArchive", () => {
-			window.open("https://web.archive.org/web/20250319114257/https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", "_blank");
-		});
-		fileItem.appendChild(button);
-	},
-};
 
 const iconLoadingPromises = {};
 
@@ -277,16 +231,46 @@ function renderLocalFiles() {
 			const icon = document.createElement("img");
 			icon.src = src;
 			getDominantColor(src, (c) => setIconColorAndHover(item, icon, c));
-			item.appendChild(icon);
+			if (f.hash) {
+				item.classList.add("has-hash");
+				const iconWrap = document.createElement("div");
+				iconWrap.className = "file-icon-wrap";
+				iconWrap.appendChild(icon);
+
+				const hash = document.createElement("span");
+				hash.className = "file-hash";
+				hash.innerText = `${f.hash.slice(0, 10)}`;
+				hash.addEventListener("click", (event) => event.stopPropagation());
+
+				const hashPopup = document.createElement("span");
+				hashPopup.className = "file-hash-popup";
+				hashPopup.innerText = f.hash;
+				hash.appendChild(hashPopup);
+
+				let showTimer;
+				let hideTimer;
+				hash.addEventListener("mouseenter", () => {
+					clearTimeout(hideTimer);
+					showTimer = setTimeout(() => hashPopup.classList.add("visible"), 500);
+				});
+				hash.addEventListener("mouseleave", () => {
+					clearTimeout(showTimer);
+					hideTimer = setTimeout(() => hashPopup.classList.remove("visible"), 1000);
+				});
+				iconWrap.appendChild(hash);
+				item.appendChild(iconWrap);
+			} else {
+				item.appendChild(icon);
+			}
 
 			const link = document.createElement("a");
 			link.className = "file-link";
 			link.innerText = name;
 			item.appendChild(link);
 
-			if (specialHandlers[name]) {
-				specialHandlers[name](item);
-			}
+			(f.actions || []).forEach((action) => {
+				item.appendChild(createButton(action.label, action.onClick));
+			});
 
 			item.onclick = () => {
 				if (f.download_url.includes("#newTab")) {
