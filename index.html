@@ -43,7 +43,7 @@ const filesToFetch = [
 	{ name: "HTTrack", download_url: "exe/HTTrack.exe", icon_url: "exe-icons/HTTrack.png" },
 	{ name: "iconspacing", download_url: "exe/iconspacing.exe", icon_url: "exe-icons/iconspacing.png" },
 	{ name: "KLite", download_url: "exe/KLite.exe", icon_url: "exe-icons/KLite.png" },
-	{ name: "SvgSee", download_url: "https://github.com/tibold/svg-explorer-extension/releases/latest/download/svg_see_x64.exe", icon_url: "https://raw.githubusercontent.com/tibold/svg-explorer-extension/7788ad287a3b92949ce71abfadb3330acb5f0a7f/test/art/green-grass-landscape.svg" },
+	{ name: "SvgSee", download_url: "https://github.com/tibold/svg-explorer-extension/releases/download/v1.1.0/svg_see_x64.exe", hash: "69f9721c6605b487bc78cd90439ec7b0819ad8bf77616f3cbf3b5e18b9fca6db", icon_url: "https://raw.githubusercontent.com/tibold/svg-explorer-extension/7788ad287a3b92949ce71abfadb3330acb5f0a7f/test/art/green-grass-landscape.svg" },
 	{ name: "MapKeyboard", download_url: "exe/MapKeyboard.exe", icon_url: "exe-icons/MapKeyboard.png" },
 	{ name: "MAS", download_url: "exe/MAS.zip", icon_url: "exe-icons/MAS.png", actions: [{ label: "CMD (online)", onClick: () => {
 		const command = 'curl -O https://raw.githubusercontent.com/moshiax/files/main/exe/MAS.zip && tar -xf MAS.zip && MAS.cmd && del MAS.cmd && del MAS.zip';
@@ -67,7 +67,7 @@ const filesToFetch = [
 	{ name: "PrivaZer", download_url: "exe/PrivaZer.exe", icon_url: "exe-icons/PrivaZer.png", actions: [{ label: "Config", onClick: () => { window.location.href = "etc/PrivaZer.ini"; } }] },
 	{ name: "Cheat Engine", download_url: "exe/Cheat Engine.zip", icon_url: "exe-icons/Cheat Engine.png" },
 	{ name: "adb", download_url: "exe/adb.zip", icon_url: "exe-icons/adb.png"},
-	{ name: "GHelper", download_url: "https://github.com/seerge/g-helper/releases/download/v0.225/GHelper.exe", icon_url: "https://raw.githubusercontent.com/seerge/g-helper/aa0037c5326d002ecee316873dcf17de61fac228/app/favicon.ico" },
+	{ name: "GHelper", download_url: "https://github.com/seerge/g-helper/releases/download/v0.225/GHelper.exe", hash: "ac83a2c5b1a8cdf0bde45f9fd82a8454c0cffa392b37b07fe1215952c8eeee66", icon_url: "https://raw.githubusercontent.com/seerge/g-helper/aa0037c5326d002ecee316873dcf17de61fac228/app/favicon.ico" },
 	{ name: "Warp", download_url: "https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", icon_url: "exe-icons/warp.png", actions: [
 		{ label: "WebArchive", onClick: () => window.open("https://web.archive.org/web/20250319114257/https://downloads.cloudflareclient.com/v1/download/windows/version/2024.12.554.0", "_blank") }
 	], hash: "7e0f2f366c6c21b62b8d831bfece5de33b0e67aad7a0943d95c233b047ea560d" }
